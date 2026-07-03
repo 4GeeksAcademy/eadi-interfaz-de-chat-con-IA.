@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chat IA con Next.js + Groq
 
-## Getting Started
+Aplicacion de chat mobile-first con:
 
-First, run the development server:
+- Next.js App Router
+- React
+- TypeScript
+- Tailwind CSS
+- API interna para Groq usando un modelo Llama 3
+
+## Configuracion
+
+1. Instala dependencias:
+
+```bash
+npm install
+```
+
+2. Usa el archivo `.env` del proyecto y completa sus variables:
+
+```env
+GROQ_API_KEY=tu_api_key_real
+GROQ_MODEL=llama-3.1-8b-instant
+```
+
+## Ejecucion
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Funcionalidades implementadas
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Chat interactivo con envio de mensajes y respuesta de IA.
+- Historial completo enviado en cada request a Groq.
+- Mensajes usuario a la derecha e IA a la izquierda.
+- Layout desktop sin scroll de pagina:
+	- Chat a la izquierda (70%) con scroll independiente.
+	- Panel de metricas a la derecha (30%).
+- Layout mobile con chat a pantalla completa y menu hamburguesa para metricas.
+- Panel de metricas con:
+	- Tokens de la ultima respuesta.
+	- Tokens acumulados de sesion.
+	- Modelo, tiempo de respuesta y tokens por segundo.
+- Persistencia de historial y metricas en localStorage.
+- Boton de eliminar historial.
+- Manejo robusto de errores de red/API.
 
-## Learn More
+## Backend seguro
 
-To learn more about Next.js, take a look at the following resources:
+La API key no se expone al frontend.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Frontend llama a `/api/chat`.
+- La ruta `app/api/chat/route.ts` usa `process.env.GROQ_API_KEY` para llamar a Groq.

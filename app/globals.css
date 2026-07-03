@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #ecf1ff;
+  --foreground: #1f2f55;
+}
+
+:root[data-theme="dark"] {
+  --background: #0e1629;
+  --foreground: #dce6ff;
 }
 
 @theme inline {
@@ -12,15 +17,53 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
+  margin: 0;
+  background: radial-gradient(circle at 12% 4%, #f7faff 0%, #edf2ff 42%, #e8efff 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+:root[data-theme="dark"] body {
+  background: radial-gradient(circle at 12% 4%, #1d2a48 0%, #11192d 44%, #0b1222 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5cfee;
+  border-radius: 999px;
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #3c4a72;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.metrics-root--dark article {
+  border-color: #3a476d;
+  background: #1a2642;
+}
+
+.metrics-root--dark article p:first-child {
+  color: #8f9dc5;
+}
+
+.metrics-root--dark article p:last-child {
+  color: #dce6ff;
 }
