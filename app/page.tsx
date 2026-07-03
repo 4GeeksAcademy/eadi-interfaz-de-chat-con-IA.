@@ -112,29 +112,35 @@ export default function HomePage() {
   const [tokensPerSecond, setTokensPerSecond] = useState(0);
   const [isMetricsOpen, setIsMetricsOpen] = useState(false);
   const [isHydrated, setIsHydrated] = useState(false);
-  const [themeMode, setThemeMode] = useState<"light" | "dark">(() => {
-    if (typeof window === "undefined") {
-      return "light";
-    }
-
-    try {
-      const savedTheme = localStorage.getItem(THEME_KEY);
-      if (savedTheme === "light" || savedTheme === "dark") {
-        return savedTheme;
-      }
-
-      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    } catch {
-      return "light";
-    }
-  });
+  const [themeMode, setThemeMode] = useState<"light" | "dark">("light");
+  const [isThemeReady, setIsThemeReady] = useState(false);
 
   const endRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+
+      if (savedTheme === "light" || savedTheme === "dark") {
+        setThemeMode(savedTheme);
+      } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        setThemeMode("dark");
+      }
+    } catch {
+      setThemeMode("light");
+    } finally {
+      setIsThemeReady(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isThemeReady) {
+      return;
+    }
+
     document.documentElement.dataset.theme = themeMode;
     localStorage.setItem(THEME_KEY, themeMode);
-  }, [themeMode]);
+  }, [isThemeReady, themeMode]);
 
   useEffect(() => {
     try {
